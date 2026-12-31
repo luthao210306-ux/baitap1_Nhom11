@@ -1,0 +1,57 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\TRUONG NGOC TRAN\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\kt\baitap1_Nhom11_work
+plugins: anyio-4.15.1
+collecting ... collected 47 items
+
+tests/Selenium/certificates/test_certificates.py::test_TC01_chua_dang_nhap PASSED [  2%]
+tests/Selenium/certificates/test_certificates.py::test_TC02_student_id_gia PASSED [  4%]
+tests/Selenium/certificates/test_certificates.py::test_TC03_hop_le PASSED [  6%]
+tests/Selenium/certificates/test_certificates.py::test_TC04_form_trong PASSED [  8%]
+tests/Selenium/certificates/test_certificates.py::test_TC05_thieu[a] PASSED [ 10%]
+tests/Selenium/certificates/test_certificates.py::test_TC05_thieu[b] PASSED [ 12%]
+tests/Selenium/certificates/test_certificates.py::test_TC05_thieu[c] PASSED [ 14%]
+tests/Selenium/certificates/test_certificates.py::test_TC05_thieu[d] PASSED [ 17%]
+tests/Selenium/certificates/test_certificates.py::test_TC05_thieu[e] PASSED [ 19%]
+tests/Selenium/certificates/test_certificates.py::test_TC05_thieu[f] PASSED [ 21%]
+tests/Selenium/certificates/test_certificates.py::test_TC06_gia_tri_la[type-CERT_TYPE_INVALID] PASSED [ 23%]
+tests/Selenium/certificates/test_certificates.py::test_TC06_gia_tri_la[purpose-CERT_PURPOSE_INVALID] PASSED [ 25%]
+tests/Selenium/certificates/test_certificates.py::test_TC06_gia_tri_la[delivery-CERT_DELIVERY_INVALID] PASSED [ 27%]
+tests/Selenium/certificates/test_certificates.py::test_TC07_muc_dich_khac_trong[trong] PASSED [ 29%]
+tests/Selenium/certificates/test_certificates.py::test_TC07_muc_dich_khac_trong[khoang_trang] PASSED [ 31%]
+tests/Selenium/certificates/test_certificates.py::test_TC08_do_dai_sai[9] PASSED [ 34%]
+tests/Selenium/certificates/test_certificates.py::test_TC08_do_dai_sai[501] PASSED [ 36%]
+tests/Selenium/certificates/test_certificates.py::test_TC08_do_dai_sai[9_trim] PASSED [ 38%]
+tests/Selenium/certificates/test_certificates.py::test_TC09_do_dai_dung[10] PASSED [ 40%]
+tests/Selenium/certificates/test_certificates.py::test_TC09_do_dai_dung[11] PASSED [ 42%]
+tests/Selenium/certificates/test_certificates.py::test_TC09_do_dai_dung[499] PASSED [ 44%]
+tests/Selenium/certificates/test_certificates.py::test_TC09_do_dai_dung[500] PASSED [ 46%]
+tests/Selenium/certificates/test_certificates.py::test_TC09_do_dai_dung[500_emoji] PASSED [ 48%]
+tests/Selenium/certificates/test_certificates.py::test_TC09_do_dai_dung[10_trim] PASSED [ 51%]
+tests/Selenium/certificates/test_certificates.py::test_TC10_so_luong_dung[1] PASSED [ 53%]
+tests/Selenium/certificates/test_certificates.py::test_TC10_so_luong_dung[2] PASSED [ 55%]
+tests/Selenium/certificates/test_certificates.py::test_TC10_so_luong_dung[4] PASSED [ 57%]
+tests/Selenium/certificates/test_certificates.py::test_TC10_so_luong_dung[5] PASSED [ 59%]
+tests/Selenium/certificates/test_certificates.py::test_TC11_so_luong_sai[0] PASSED [ 61%]
+tests/Selenium/certificates/test_certificates.py::test_TC11_so_luong_sai[6] PASSED [ 63%]
+tests/Selenium/certificates/test_certificates.py::test_TC11_so_luong_sai[-1] PASSED [ 65%]
+tests/Selenium/certificates/test_certificates.py::test_TC11_so_luong_sai[1.5] PASSED [ 68%]
+tests/Selenium/certificates/test_certificates.py::test_TC12_email_sai[abc] PASSED [ 70%]
+tests/Selenium/certificates/test_certificates.py::test_TC12_email_sai[a@] PASSED [ 72%]
+tests/Selenium/certificates/test_certificates.py::test_TC12_email_sai[@b.com] PASSED [ 74%]
+tests/Selenium/certificates/test_certificates.py::test_TC12_email_sai[a b@c.com] PASSED [ 76%]
+tests/Selenium/certificates/test_certificates.py::test_TC13_giu_gia_tri PASSED [ 78%]
+tests/Selenium/certificates/test_certificates.py::test_TC14_nhap_lai PASSED [ 80%]
+tests/Selenium/certificates/test_certificates.py::test_TC15_trung PASSED [ 82%]
+tests/Selenium/certificates/test_certificates.py::test_TC16_khac_loai PASSED [ 85%]
+tests/Selenium/certificates/test_certificates.py::test_TC17_dong_thoi PASSED [ 87%]
+tests/Selenium/certificates/test_certificates.py::test_TC18_thu_tu_va_cot PASSED [ 89%]
+tests/Selenium/certificates/test_certificates.py::test_TC19_huy_va_dang_ky_lai PASSED [ 91%]
+tests/Selenium/certificates/test_certificates.py::test_TC20_chon_khong PASSED [ 93%]
+tests/Selenium/certificates/test_certificates.py::test_TC21_huy_lai PASSED [ 95%]
+tests/Selenium/certificates/test_certificates.py::test_TC22_huy_cua_nguoi_khac PASSED [ 97%]
+tests/Selenium/certificates/test_certificates.py::test_TC23_khong_thay_lich_su PASSED [100%]
+
+---------- generated xml file: C:\kt\baitap1_Nhom11_work\result.xml -----------
+======================= 47 passed in 340.64s (0:05:40) ========================
