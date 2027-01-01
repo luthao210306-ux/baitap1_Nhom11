@@ -1,0 +1,40 @@
+# Nguồn duy nhất cho mã TC: (mã, yêu cầu, kỹ thuật, mô tả và dữ liệu, kết quả mong đợi)
+EP, BVA, DT, ST, EG = "Phân vùng tương đương", "Giá trị biên", "Bảng quyết định", "Chuyển trạng thái", "Đoán lỗi"
+PW = [
+ ("TC_PW_01","PW01, PW02, PW03",DT,"Mật khẩu hiện tại đúng; mới = xác nhận = Moi@12345","Đổi thành công; mật khẩu mới đăng nhập được, mật khẩu cũ bị từ chối"),
+ ("TC_PW_02","PW01",DT,"Mật khẩu hiện tại sai (Sai@12345); mới hợp lệ","Báo lỗi; mật khẩu đang dùng không đổi"),
+ ("TC_PW_03","PW01",EP,"Bỏ trống mật khẩu hiện tại","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_04","PW02",BVA,"Mật khẩu mới 7 ký tự (min − 1)","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_05","PW02",BVA,"Mật khẩu mới 8 ký tự (min)","Đổi thành công"),
+ ("TC_PW_06","PW02",BVA,"Mật khẩu mới 64 ký tự (max)","Đổi thành công"),
+ ("TC_PW_07","PW02",BVA,"Mật khẩu mới 65 ký tự (max + 1)","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_08","PW02",EP,"Mật khẩu mới chỉ có chữ: abcdefgh","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_09","PW02",EP,"Mật khẩu mới chỉ có số: 12345678","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_10","PW02",DT,"Xác nhận khác hẳn mật khẩu mới","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_11","PW02",EG,"Xác nhận chỉ khác chữ hoa/thường","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_12","PW02",DT,"Mật khẩu mới trùng mật khẩu hiện tại","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_13","PW02",EP,"Bỏ trống mật khẩu mới","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_14","PW02",EP,"Bỏ trống ô xác nhận","Báo lỗi; mật khẩu không đổi"),
+ ("TC_PW_15","Mục 2 (che ký tự)",EP,"Kiểm tra kiểu của 3 ô mật khẩu","Cả 3 ô che ký tự nhập"),
+ ("TC_PW_16","PW03",ST,"Đổi mật khẩu rồi tải lại trang hồ sơ","Phiên hiện tại được duy trì"),
+ ("TC_PW_17","PW03",ST,"Đăng nhập 2 trình duyệt; đổi mật khẩu ở trình duyệt 1","Phiên ở trình duyệt 2 bị kết thúc"),
+ ("TC_PW_18","PW03",EG,"Thủ công: xem cột users.password trong phpMyAdmin sau khi đổi","Giá trị là chuỗi băm, không phải mật khẩu gốc"),
+]
+CS = [
+ ("TC_CS_01","CS01",EP,"Mở /sections, đếm tên học kỳ hiển thị","Tên học kỳ xuất hiện đúng 1 lần, ở tiêu đề"),
+ ("TC_CS_02","CS01",EP,"Kiểm tra thông tin từng dòng lớp","Đủ mã lớp, mã và tên môn, lịch, tín chỉ, sĩ số, trạng thái"),
+ ("TC_CS_03","CS01",EP,"So sĩ số giao diện với số đăng ký active trong CSDL mẫu","Sĩ số khớp ở cả 9 lớp"),
+ ("TC_CS_04","CS01",ST,"Thêm 1 đăng ký đã hủy cho HP301 (setup_data.sql)","Sĩ số HP301 vẫn là 1/2"),
+ ("TC_CS_05","Mục 3 (lớp công bố)",EP,"Có lớp TEST-DRAFT chưa công bố","Không hiển thị"),
+ ("TC_CS_06","Mục 3 (học kỳ hoạt động)",EP,"Có lớp TEST-OLDTERM thuộc học kỳ không hoạt động","Không hiển thị"),
+ ("TC_CS_07","CS02",EP,"Tìm theo mã lớp: BG101-01","Chỉ BG101-01"),
+ ("TC_CS_08","CS02",EP,"Tìm theo mã môn: HP201","Chỉ HP201"),
+ ("TC_CS_09","CS02",EP,"Tìm theo tên môn: Kiểm thử phần mềm","Chỉ HP101"),
+ ("TC_CS_10","CS02",EP,"Từ khóa khớp nhiều môn: Kiểm thử","Đúng HP101, HP201, HP301"),
+ ("TC_CS_11","CS02",EP,"Từ khóa không tồn tại: XYZ999","Không có lớp nào"),
+ ("TC_CS_12","CS02",ST,"Lọc HP201 rồi bấm Xóa lọc","Danh sách trở về như ban đầu, ô tìm trống"),
+ ("TC_CS_13","CS02",EG,"Từ khóa là ký tự %","Không có lớp nào (không lớp nào chứa %)"),
+ ("TC_CS_14","CS03",BVA,"HP102 có sĩ số 2/2 (bằng tối đa), tài khoản chưa đăng ký","Hiện Đã đầy; nút Đăng ký bị khóa"),
+ ("TC_CS_15","CS03",BVA,"HP101 có sĩ số 1/2 (tối đa − 1), tài khoản chưa đăng ký","Hiện Còn chỗ; nút Đăng ký bấm được"),
+]
+ALL = {t[0]: t for t in PW + CS}
