@@ -3,25 +3,67 @@
 namespace Tests\Regression;
 
 use App\Services\PrerequisiteChecker;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PrerequisiteCheckerTest extends TestCase
 {
-    public static function prerequisiteCases(): array
+    public function test_it_returns_no_missing_courses_when_all_prerequisites_are_passed(): void
     {
-        return [
-            'all passed' => [[101, 205], [101, 205, 310], true, []],
-            'one missing' => [[101, 205], [101], false, [205]],
-        ];
+        $checker = new PrerequisiteChecker();
+
+        $missing = $checker->missingCourseIds(
+            [101, 102],
+            [101, 102, 103]
+        );
+
+        $this->assertSame([], $missing);
+        $this->assertTrue($checker->isSatisfied([101, 102], [101, 102, 103]));
     }
 
-    #[DataProvider('prerequisiteCases')]
-    public function test_it_checks_prerequisites(array $required, array $passed, bool $satisfied, array $missing): void
+    public function test_it_returns_missing_course_ids(): void
     {
-        $checker = new PrerequisiteChecker;
+        $checker = new PrerequisiteChecker();
 
-        $this->assertSame($satisfied, $checker->isSatisfied($required, $passed));
-        $this->assertSame($missing, $checker->missingCourseIds($required, $passed));
+        $missing = $checker->missingCourseIds(
+            [101, 102],
+            [101]
+        );
+
+        $this->assertSame([102], $missing);
+        $this->assertFalse($checker->isSatisfied([101, 102], [101]));
+    }
+
+    public function test_it_accepts_empty_prerequisite_list(): void
+    {
+        $checker = new PrerequisiteChecker();
+
+        $missing = $checker->missingCourseIds([], [101, 102]);
+
+        $this->assertSame([], $missing);
+        $this->assertTrue($checker->isSatisfied([], [101, 102]));
+    }
+
+    public function test_it_returns_unique_missing_course_ids_when_required_ids_are_duplicated(): void
+    {
+        $checker = new PrerequisiteChecker();
+
+        $missing = $checker->missingCourseIds(
+            [101, 102, 102, 103, 103],
+            [101]
+        );
+
+        $this->assertSame([102, 103], $missing);
+    }
+
+    public function test_it_does_not_duplicate_passed_course_ids(): void
+    {
+        $checker = new PrerequisiteChecker();
+
+        $missing = $checker->missingCourseIds(
+            [101, 102],
+            [101, 101, 101]
+        );
+
+        $this->assertSame([102], $missing);
     }
 }
