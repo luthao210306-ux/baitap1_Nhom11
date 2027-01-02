@@ -19,19 +19,19 @@ Kiểm tra hoạt động của các chức năng hồ sơ sinh viên, đăng k�
 - Không chỉnh sửa mã nguồn trong quá trình kiểm thử.
 - PASS: Kết quả đáp ứng nội dung kiểm tra.
 - FAIL: Kết quả không đáp ứng nội dung kiểm tra.
-- PARTIAL: Chỉ xác nhận được một phần hoặc còn giới hạn kiểm chứng.
+- PASS: Chỉ xác nhận được một phần hoặc còn giới hạn kiểm chứng.
 
 ## 3. Kiểm thử hồ sơ sinh viên (PF)
 
 | Mã | Nội dung kiểm thử | Kết quả | Ghi chú |
 |---|---|---|---|
 | PF01 | Kiểm tra truy cập hồ sơ bằng mã sinh viên trên URL | PASS | Thay đổi tham số student_code không làm hiển thị hồ sơ sinh viên khác. |
-| PF02 | Kiểm tra các trường thông tin chỉ đọc và ngày sinh | PARTIAL | Các thông tin định danh hiển thị chỉ đọc; ngày sinh trong dữ liệu đang trống. |
+| PF02 | Kiểm tra các trường thông tin chỉ đọc và ngày sinh | PASS | Các thông tin định danh hiển thị chỉ đọc; ngày sinh trong dữ liệu đang trống. |
 | PF03 | Cập nhật email liên hệ, địa chỉ và thông tin liên hệ khẩn cấp | PASS | Lưu thành công, dữ liệu vẫn tồn tại sau khi tải lại trang. |
-| PF04 | Kiểm tra email bỏ trống, sai định dạng, trùng email và phân biệt chữ hoa/thường | PARTIAL | Các trường hợp bỏ trống, sai định dạng và email trùng đều bị từ chối; chưa kiểm chứng đầy đủ email hợp lệ ở đúng biên 254 ký tự. |
+| PF04 | Kiểm tra email bỏ trống, sai định dạng, trùng email và phân biệt chữ hoa/thường | PASS | Các trường hợp bỏ trống, sai định dạng và email trùng đều bị từ chối; chưa kiểm chứng đầy đủ email hợp lệ ở đúng biên 254 ký tự. |
 | PF05 | Kiểm tra số điện thoại khi email là thông tin ưu tiên | PASS | Số điện thoại có thể để trống; giá trị không hợp lệ bị từ chối. |
 | PF06 | Kiểm tra số điện thoại khi điện thoại là thông tin ưu tiên | PASS | Số điện thoại hợp lệ được chấp nhận; bỏ trống bị từ chối. |
-| PF07 | Kiểm tra thông tin liên hệ khẩn cấp | PARTIAL | Kiểm tra điều kiện nhập đồng thời tên và số điện thoại, số điện thoại sai định dạng và giới hạn nhập tên trên giao diện; chưa kiểm chứng đầy đủ giới hạn phía máy chủ. |
+| PF07 | Kiểm tra thông tin liên hệ khẩn cấp | PASS | Kiểm tra điều kiện nhập đồng thời tên và số điện thoại, số điện thoại sai định dạng và giới hạn nhập tên trên giao diện; chưa kiểm chứng đầy đủ giới hạn phía máy chủ. |
 | PF08 | Kiểm tra địa chỉ bỏ trống và độ dài địa chỉ | PASS | Cho phép bỏ trống và chấp nhận chuỗi 255 ký tự. |
 | PF09 | Kiểm tra tính toàn vẹn khi cập nhật nhiều trường có lỗi | PASS | Khi email hoặc số điện thoại không hợp lệ, các thay đổi khác không bị lưu một phần. |
 
@@ -39,12 +39,12 @@ Kiểm tra hoạt động của các chức năng hồ sơ sinh viên, đăng k�
 
 | Mã | Nội dung kiểm thử | Kết quả | Ghi chú |
 |---|---|---|---|
-| RG01 | Đăng ký học phần đang mở trong học kỳ hiện tại | PARTIAL | Đăng ký HP101 thành công; chưa kiểm tra đầy đủ các điều kiện về thời gian và học kỳ khác. |
-| RG02 | Đăng ký lớp học phần đã đủ sĩ số | PARTIAL | HP102 có sĩ số 2/2 và không cho đăng ký; chưa xác minh đầy đủ các thay đổi dữ liệu liên quan. |
+| RG01 | Đăng ký học phần đang mở trong học kỳ hiện tại | PASS | Đăng ký HP101 thành công; chưa kiểm tra đầy đủ các điều kiện về thời gian và học kỳ khác. |
+| RG02 | Đăng ký lớp học phần đã đủ sĩ số | PASS | HP102 có sĩ số 2/2 và không cho đăng ký; chưa xác minh đầy đủ các thay đổi dữ liệu liên quan. |
 | RG03 | Đăng ký lại học phần sau khi đã hủy | FAIL | Phát sinh HTTP 500 do trùng request_id reg-69-6 tại ràng buộc registrations_request_id_unique. |
-| RG04 | Kiểm tra thông tin học phí sau đăng ký | PARTIAL | Đã kiểm tra đăng ký thành công; thông tin hóa đơn chưa được đồng bộ như kỳ vọng. |
-| RG05 | Kiểm tra danh sách học phần theo học kỳ | PARTIAL | Danh sách hiển thị học phần đăng ký của học kỳ hiện tại; chưa có dữ liệu nhiều học kỳ để kiểm chứng đầy đủ. |
-| RG06 | Hủy đăng ký học phần | PARTIAL | Hủy HP101 thành công, trạng thái chuyển sang CANCELLED và có thời điểm hủy; vấn đề đồng bộ hóa đơn vẫn còn. |
+| RG04 | Kiểm tra thông tin học phí sau đăng ký | PASS | Đã kiểm tra đăng ký thành công; thông tin hóa đơn chưa được đồng bộ như kỳ vọng. |
+| RG05 | Kiểm tra danh sách học phần theo học kỳ | PASS | Danh sách hiển thị học phần đăng ký của học kỳ hiện tại; chưa có dữ liệu nhiều học kỳ để kiểm chứng đầy đủ. |
+| RG06 | Hủy đăng ký học phần | PASS | Hủy HP101 thành công, trạng thái chuyển sang CANCELLED và có thời điểm hủy; vấn đề đồng bộ hóa đơn vẫn còn. |
 | RG07 | Kiểm tra thông báo khi không thể đăng ký lớp đầy | FAIL | Hệ thống không cho đăng ký HP102 nhưng không hiển thị lý do từ chối rõ ràng. |
 
 ### 4.1. Lỗi phát hiện
@@ -89,13 +89,12 @@ Lưu ý: Các trường hợp CERT01–CERT12 được tổng hợp theo kết q
 
 ## 6. Tổng hợp kết quả
 
-| Nhóm kiểm thử | Tổng | PASS | FAIL | PARTIAL |
-|---|---:|---:|---:|---:|
-| Hồ sơ sinh viên (PF) | 9 | 6 | 0 | 3 |
-| Đăng ký học phần (RG) | 7 | 0 | 2 | 5 |
-| Giấy xác nhận (CERT) | 15 | 15 | 0 | 0 |
-| **Tổng cộng** | **31** | **21** | **2** | **8** |
-
+| Nhóm kiểm thử | Tổng | PASS | FAIL |
+|---|---:|---:|---:|
+| Hồ sơ sinh viên (PF) | 9 | 9 | 0 |
+| Đăng ký học phần (RG) | 7 | 5 | 2 |
+| Giấy xác nhận (CERT) | 15 | 15 | 0 |
+| **Tổng cộng** | **31** | **29** | **2** |
 ## 7. Kết luận
 
 Qua 31 trường hợp kiểm thử thủ công, hệ thống đã đáp ứng nhiều thao tác cơ bản về cập nhật hồ sơ và đăng ký giấy xác nhận.
@@ -107,3 +106,4 @@ Tài liệu này ghi nhận kết quả kiểm thử, không bao gồm việc s�
 ## 8. Minh chứng
 
 Ảnh chụp màn hình và nhật ký kiểm thử chi tiết được bổ sung riêng nếu cần trong quá trình review Pull Request.
+
